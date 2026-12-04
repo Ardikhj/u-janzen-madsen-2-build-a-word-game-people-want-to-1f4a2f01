@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordlink — Chain the Words</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🔗</span>
+      <div>
+        <h1>WORDLINK</h1>
+        <p class="tagline">Chain the words. Link the letters. Beat the clock.</p>
+      </div>
+    </div>
+    <div class="hud" id="hud">
+      <div class="stat"><span class="label">SCORE</span><span class="value" id="score">0</span><span class="sub">target 220</span></div>
+      <div class="stat"><span class="label">WORDS</span><span class="value" id="wordsPlayed">0/12</span></div>
+      <div class="stat"><span class="label">CHAIN</span><span class="value" id="chainLen">×0</span></div>
+      <div class="stat"><span class="label">TIME</span><span class="value" id="timeLeft">2:30</span></div>
+      <div class="stat"><span class="label">STRIKES</span><span class="value" id="strikes">○ ○ ○</span></div>
+    </div>
+  </header>
+
+  <section class="board" id="board">
+    <div class="link-strip" id="linkStrip">
+      <span class="link-label">LINK LETTER — your next word must start with:</span>
+      <span class="link-letter" id="linkLetter">–</span>
+      <span class="link-hint" id="linkHint">First word: any letter. After that, chain on!</span>
+    </div>
+
+    <div class="tray" id="tray" aria-label="Your word so far"></div>
+
+    <div class="rack" id="rack" aria-label="Letter tiles"></div>
+
+    <div class="actions">
+      <button id="submitBtn" class="btn primary">✓ Play word</button>
+      <button id="clearBtn" class="btn">↺ Clear</button>
+      <button id="shuffleBtn" class="btn">⇄ Shuffle</button>
+      <button id="passBtn" class="btn">Pass word (−10)</button>
+    </div>
+
+    <p class="feedback" id="feedback">Pick tiles to spell a word, then press Play word.</p>
+  </section>
+
+  <section class="chain-log">
+    <h2>Your chain</h2>
+    <ol id="chainList"></ol>
+    <p class="empty-chain" id="emptyChain">No words yet — play your first word to start the chain.</p>
+  </section>
+
+  <section class="howto">
+    <h2>How to play</h2>
+    <ul>
+      <li><b>The twist — chain every word:</b> after your first word, each new word must <b>start with the last letter</b> of the word before it. The link letter is given to you free.</li>
+      <li><b>Build from your rack:</b> click letter tiles (or type on your keyboard) to spell a word of 3–8 letters, then press <b>Play word</b>.</li>
+      <li><b>Score:</b> letter values + length bonus + a chain bonus that grows with every link. Rare letters (J, Q, X, Z) are worth the most.</li>
+      <li><b>Dead end:</b> no word starts with X — so a word ending in X <b>breaks the chain</b> and your next word can start with any letter. Ending on X is an escape hatch out of a bad link.</li>
+      <li><b>Win or lose:</b> play 12 words before the 2:30 timer ends. Reach <b>220 points</b> to win. Three bad words (not in the dictionary, wrong link letter, letters you do not hold, or a word already in the chain) earn a strike — three strikes end the game.</li>
+      <li><b>Pass</b> costs 10 points but skips a dead rack. <b>Shuffle</b> is free.</li>
+    </ul>
+    <p class="keys">Keyboard: type letters to add tiles · Backspace removes the last letter · Enter plays the word · Esc clears.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Wordlink — an original word game. No network, no account, just letters and a chain.</p>
+  </footer>
+
+  <div class="overlay" id="titleOverlay">
+    <div class="panel">
+      <div class="panel-logo">🔗</div>
+      <h2>WORDLINK</h2>
+      <p class="panel-sub">A word game with a twist: every word must link to the last one.</p>
+      <p class="panel-rules">Spell a word from your tiles. Your next word must <b>start with the last letter</b> of the one before it. Chain 12 words, score <b>220+</b> before the timer runs out — and mind the strikes.</p>
+      <button id="startBtn" class="btn primary big">▶ Start game</button>
+      <p class="panel-note">2:30 on the clock · 12 words · 3 strikes · target 220</p>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="overOverlay">
+    <div class="panel">
+      <div class="panel-logo" id="overEmoji">🏆</div>
+      <h2 id="overTitle">You win!</h2>
+      <p class="panel-sub" id="overLine">The chain held all the way.</p>
+      <div class="final-stats" id="finalStats"></div>
+      <button id="againBtn" class="btn primary big">↻ Play again</button>
+      <p class="panel-note">Tip: long words and rare letters grow the chain bonus fastest.</p>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
